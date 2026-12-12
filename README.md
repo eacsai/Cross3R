@@ -12,7 +12,7 @@ Qiwei Wang<sup>1*</sup>, Zhongyao Tuo<sup>1*</sup>, Xianghui Ze<sup>2</sup>, Yuj
 <sup>*</sup>Equal contribution &nbsp;&nbsp; <sup>&dagger;</sup>Corresponding author
 
 [![arXiv](https://img.shields.io/badge/arXiv-2605.07978-b31b1b.svg)](https://arxiv.org/abs/2605.07978)
-[![Project Page](https://img.shields.io/badge/Project-Page-1f72b8.svg)](https://eacsai.github.io/Cross3R/)
+[![Project Page](https://img.shields.io/badge/Project-Page-1f72b8.svg)](https://eacsai.github.io/Cross3R-page/)
 [![Weights](https://img.shields.io/badge/Weights-Google%20Drive-34a853.svg)](https://drive.google.com/drive/folders/1QapOXhgCCqWLeAYRIFuG4LuPj6MggIxz)
 [![Venue](https://img.shields.io/badge/NeurIPS-2026-6c4ab6.svg)](https://arxiv.org/abs/2605.07978)
 
@@ -37,7 +37,7 @@ and predicts, in one shared coordinate frame:
 
 No camera intrinsics, GPS or poses are needed as input. The satellite view is optional; without it the reconstruction has no metric scale and no map placement.
 
-Videos and an interactive point-cloud viewer are on the [project page](https://eacsai.github.io/Cross3R/).
+Videos and an interactive point-cloud viewer are on the [project page](https://eacsai.github.io/Cross3R-page/).
 
 ## Installation
 

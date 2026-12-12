@@ -22,7 +22,7 @@ dependencies = [
 test = ["pytest>=7"]
 
 [project.urls]
-Homepage = "https://eacsai.github.io/Cross3R/"
+Homepage = "https://eacsai.github.io/Cross3R-page/"
 Repository = "https://github.com/eacsai/Cross3R"
 Paper = "https://arxiv.org/abs/2605.07978"
 
