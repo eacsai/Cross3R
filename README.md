@@ -199,6 +199,7 @@ python infer.py --weights weights/cross3r \
   - North-up is not required, but with a north-up image the predicted heading is a compass heading.
   - Note its metres per pixel (that of the image file you pass is enough; the script rescales it to the network input) or the ground width it covers. This sets the metric scale of the output.
   - The photo location must lie inside the crop. Within about 20 m of the centre is the trained range; this is not a hard limit: in one test with a 35 m offset, the position across the street stayed right, while along the street it was pulled towards the centre.
+- **No satellite**: the model also runs on ground and UAV photos alone (2-6 views), but expect somewhat lower accuracy and no metric scale or position on a map.
 - **Ground photo** (pinhole): an outdoor street-level photo from a normal lens.
   - The script applies the EXIF orientation.
   - Horizontal field of view 25-100 deg, pitch -10 to +20 deg, roll within 5 deg.
