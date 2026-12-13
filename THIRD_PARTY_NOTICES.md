@@ -43,6 +43,10 @@ The Cross3R code is released under the BSD 3-Clause License (see [LICENSE](LICEN
 
 The photos and orthophotos in `examples/` are under their own licences (CC0 1.0, CC BY 2.0, CC BY 3.0, CC BY 4.0 and the swisstopo and GSI open-data terms). The author, licence, source and changes for each image are listed in the `ATTRIBUTION.md` file of its folder.
 
+## KITTI evaluation data (not included)
+
+- `eval/kitti/` evaluates on the KITTI cross-view benchmark of HighlyAccurate (https://github.com/YujiaoShi/HighlyAccurate, Shi and Li, 2022); `kitti_data.py` is an independent implementation of its satellite procedure, and no code, split file (`dataLoader/test1_files.txt`, `test2_files.txt`), satellite image or KITTI image is included: the split files and satellite images are obtained from HighlyAccurate and follow its licence terms, the KITTI raw data (https://www.cvlibs.net/datasets/kitti/raw_data.php) is licensed under CC BY-NC-SA 3.0.
+
 ---
 
 ## Apache License, Version 2.0 (full text, as distributed with DINOv2)

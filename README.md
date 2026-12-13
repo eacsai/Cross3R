@@ -183,6 +183,8 @@ python infer.py --weights weights/cross3r \
 
 `--sat-width-m 140` is equivalent to `--sat-m-per-px 0.1389` for these 1008 px crops.
 
+KITTI cross-view localisation with the released weights (zero-shot; data, commands and metrics): [eval/kitti/README.md](eval/kitti/README.md).
+
 ## Recommended inputs
 
 **Trained input ranges**
