@@ -11,19 +11,29 @@ official KITTI raw images.
 
 ## Data
 
-1. **KITTI raw data** from the [KITTI raw data page](https://www.cvlibs.net/datasets/kitti/raw_data.php): the
-   synced + rectified data of the drives named in the split file, and the calibration file of each date. Store them by
-   date, as the KITTI download scripts do. KITTI is licensed under CC BY-NC-SA 3.0.
-2. **Satellite images**: the authors of HighlyAccurate distribute their KITTI satellite images on request; follow the
-   instructions (a Google Form, research e-mail address required) in the
-   [HighlyAccurate README](https://github.com/YujiaoShi/HighlyAccurate#experiment-dataset). Put the `satmap` folder
-   next to `raw_data`.
-3. **Split files**: `test1_files.txt` (3,773 pairs) and `test2_files.txt` (7,542 pairs) from HighlyAccurate's
-   [`dataLoader/`](https://github.com/YujiaoShi/HighlyAccurate/tree/main/dataLoader). The script checks their
-   sha256 and refuses other files (`--allow-split-mismatch` overrides this).
+1. **KITTI raw data and satellite images**: our prepared KITTI folder on Google Drive, released with
+   [BevSplat](https://github.com/wangqww/BevSplat): **[KITTI (Google Drive)](https://drive.google.com/drive/folders/1jYinXNmEzcUO3JBiAHtrlF9AUOtljc2v)**. It is one archive in 164
+   parts (701.5 GB compressed, about 860 GB restored): download the whole folder and restore it as its
+   `RESTORE_DATASETS.txt` or the
+   [BevSplat instructions](https://github.com/wangqww/BevSplat/blob/main/docs/reproduction-files.md#kitti) say. The
+   restored `KITTI` folder is `KITTI_ROOT`. This evaluation reads its `raw_data/` (the official KITTI raw images,
+   OXTS and calibration, stored by date) and `satmap/` (the satellite images of the benchmark); the other folders in
+   it are not used.
+2. **Split files**: `test1_files.txt` (3,773 pairs) and `test2_files.txt` (7,542 pairs) from HighlyAccurate's
+   [`dataLoader/`](https://github.com/YujiaoShi/HighlyAccurate/tree/main/dataLoader); BevSplat's
+   [`dataLoader/`](https://github.com/wangqww/BevSplat/tree/main/dataLoader) has the same two files. The script
+   checks their sha256 and refuses other files (`--allow-split-mismatch` overrides this).
 
-The split files and the satellite images are not included in this repository; their licence terms are those of
-HighlyAccurate.
+The raw data and the satellite images can also be taken from their original sources: the synced + rectified data of
+the drives named in the split file and the calibration file of each date from the
+[KITTI raw data page](https://www.cvlibs.net/datasets/kitti/raw_data.php), stored by date as the KITTI download
+scripts do; and the satellite images from the authors of HighlyAccurate, who distribute them on request (a Google
+Form, research e-mail address required; see the
+[HighlyAccurate README](https://github.com/YujiaoShi/HighlyAccurate#experiment-dataset)), with the `satmap` folder
+put next to `raw_data`.
+
+KITTI is licensed under CC BY-NC-SA 3.0. The split files and the satellite images are not included in this
+repository; their licence terms are those of HighlyAccurate.
 
 ```
 KITTI_ROOT/

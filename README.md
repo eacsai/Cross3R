@@ -183,7 +183,42 @@ python infer.py --weights weights/cross3r \
 
 `--sat-width-m 140` is equivalent to `--sat-m-per-px 0.1389` for these 1008 px crops.
 
-KITTI cross-view localisation with the released weights (zero-shot; data, commands and metrics): [eval/kitti/README.md](eval/kitti/README.md).
+## KITTI cross-view localisation
+
+Zero-shot, with the released weights: Cross3R is never trained on KITTI. For each test pair of the KITTI cross-view
+benchmark, the network gets the ground image and a satellite image turned by an unknown angle (up to ±180 degrees),
+with the camera up to 20 m from the satellite centre; the predicted camera position and heading on the satellite image
+are compared with the ground truth.
+
+**Data.** Our prepared KITTI folder on Google Drive, released with [BevSplat](https://github.com/wangqww/BevSplat):
+**[KITTI (Google Drive)](https://drive.google.com/drive/folders/1jYinXNmEzcUO3JBiAHtrlF9AUOtljc2v)**. It holds the official KITTI raw data (`raw_data/`) and the satellite images of
+the benchmark (`satmap/`), as one archive in 164 parts (701.5 GB compressed, about 860 GB restored); download the
+whole folder and restore it as [eval/kitti/README.md](eval/kitti/README.md#data) says. The split files
+`test1_files.txt` and `test2_files.txt` are in the `dataLoader/` folder of
+[HighlyAccurate](https://github.com/YujiaoShi/HighlyAccurate/tree/main/dataLoader) or
+[BevSplat](https://github.com/wangqww/BevSplat/tree/main/dataLoader).
+
+**Run** from the repository root, with the weights downloaded as above (`KITTI_ROOT` is the restored `KITTI` folder):
+
+```bash
+python eval/kitti/eval_kitti.py --weights weights/cross3r --kitti-root KITTI_ROOT \
+    --split-file HighlyAccurate/dataLoader/test2_files.txt --out outputs/kitti_test2
+```
+
+**Results** of the released weights with this code (the default input form `pad81`, the official KITTI images):
+
+| Split | Pairs | Position error mean / median (m) | Heading error mean / median (deg) | Lateral R@1 / 3 / 5 m (%) | Longitudinal R@1 / 3 / 5 m (%) | Orientation R@1 / 3 / 5 deg (%) |
+|---|---|---|---|---|---|---|
+| Test 2 (cross-area) | 7,542 | 4.22 / 2.48 | 4.40 / 1.67 | 59.89 / 93.48 / 97.28 | 24.87 / 65.66 / 80.97 | 32.23 / 74.42 / 90.45 |
+| Test 1 (same-area) | 3,773 | 5.16 / 2.89 | 8.25 / 2.08 | 50.97 / 85.87 / 93.82 | 22.21 / 59.21 / 74.40 | 26.13 / 64.46 / 82.40 |
+
+On Test 2 (cross-area), against published methods that are all trained on KITTI, Cross3R is best in all ten columns
+of the comparison among the methods that, like it, start from an unknown heading (±180 degrees), and its mean and
+median position errors (4.22 / 2.48 m) and its longitudinal recall at 5 m (80.97%) are also better than those of every
+method that knows the heading up to ±10 degrees and reports them; in the other seven columns the best ±10 degree
+method is ahead. Test 1 was used to choose the input form, so it is
+not a blind test. Multi-GPU runs, figures, the metrics and the comparison
+tables: [eval/kitti/README.md](eval/kitti/README.md).
 
 ## Recommended inputs
 
